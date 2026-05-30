@@ -1,56 +1,40 @@
 "use client";
 import { motion } from "framer-motion";
-import { Code2, Cpu, Database, Globe, Layout, Smartphone } from "lucide-react";
+import { Code2, Cpu, Database, Globe, Layout, Megaphone, Bot, PenTool } from "lucide-react";
 
 const skills = [
-  { name: "Frontend", icon: Layout, level: "95%", color: "bg-[#00838d]" },
-  { name: "Backend", icon: Database, level: "90%", color: "bg-[#007b85]" },
-  { name: "React/Next.js", icon: Code2, level: "98%", color: "bg-[#00f2fe]" },
-  { name: "TypeScript", icon: Cpu, level: "92%", color: "bg-[#00838d]" },
-  { name: "API Integration", icon: Globe, level: "94%", color: "bg-[#00f2fe]" },
-  { name: "Mobile Design", icon: Smartphone, level: "88%", color: "bg-[#007b85]" },
+  { name: "Web Development", icon: Layout, level: "92%" },
+  { name: "React / Next.js", icon: Code2, level: "90%" },
+  { name: "Agentic AI", icon: Bot, level: "88%" },
+  { name: "TypeScript", icon: Cpu, level: "85%" },
+  { name: "Digital Marketing", icon: Megaphone, level: "90%" },
+  { name: "Content Creation", icon: PenTool, level: "93%" },
+  { name: "API Integration", icon: Globe, level: "87%" },
+  { name: "Database", icon: Database, level: "82%" },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 px-6 max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mb-12 text-center md:text-left"
-      >
-        <h2 className="text-3xl font-bold text-white mb-2">Technical Expertise</h2>
-        <div className="w-20 h-1.5 bg-[#00838d] rounded-full mb-4 mx-auto md:mx-0" />
+    <section id="skills" className="py-24 px-6 max-w-6xl mx-auto">
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+        className="text-center mb-16">
+        <span className="text-[#f97316] font-black text-[10px] uppercase tracking-[0.4em] mb-4 block">Expertise</span>
+        <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight">Technical Skills</h2>
+        <div className="w-20 h-1.5 bg-[#f97316] rounded-full mx-auto mt-6" />
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {skills.map((skill, index) => (
-          <motion.div
-            key={skill.name}
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.1 }}
-            className="glass p-6 rounded-2xl flex items-center gap-6 border border-white/5 hover:border-[#00838d]/30 transition-all"
-          >
-            <div className={`p-4 rounded-xl bg-white/5`}>
-              <skill.icon className="w-6 h-6 text-[#00f2fe]" />
+      <div className="flex flex-wrap justify-center gap-4">
+        {skills.map((skill, i) => (
+          <motion.div key={skill.name}
+            initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }} transition={{ delay: i * 0.08 }}
+            className="flex items-center gap-3 px-6 py-4 glass-premium rounded-2xl border border-white/5 hover:border-[#f97316]/40 transition-all group cursor-default">
+            <div className="p-2 bg-[#f97316]/10 rounded-xl group-hover:bg-[#f97316]/20 transition-all">
+              <skill.icon className="w-5 h-5 text-[#fdba74]" />
             </div>
-            <div className="flex-1">
-              <div className="flex justify-between items-center mb-2">
-                <span className="font-bold text-sm text-white/90">{skill.name}</span>
-                <span className="text-[10px] text-gray-500">{skill.level}</span>
-              </div>
-              <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: skill.level }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1, delay: 0.5 }}
-                  className={`h-full ${skill.color}`}
-                />
-              </div>
+            <div>
+              <p className="text-white font-bold text-sm">{skill.name}</p>
+              <p className="text-[#f97316] text-xs font-black">{skill.level}</p>
             </div>
           </motion.div>
         ))}

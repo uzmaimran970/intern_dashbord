@@ -1,6 +1,5 @@
 "use client";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { Project } from "@/lib/data";
 import TaskSubmissionLinks from "@/components/TaskSubmissionLinks";
 
@@ -9,52 +8,57 @@ export default function ProjectCard({ project }: { project: Project }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="glass-premium p-8 rounded-[2rem] flex flex-col h-full group relative overflow-hidden border border-white/5 hover:border-[#00838d]/30 transition-all duration-500"
+      initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }} transition={{ duration: 0.5 }}
+      className="relative flex flex-col h-full group rounded-[2rem] overflow-hidden border border-white/5 hover:border-[#f97316]/40 transition-all duration-500"
+      style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)" }}
     >
-      <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 -translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0">
-        <ArrowUpRight className="w-6 h-6 text-[#00838d]" />
+      {/* Glowing corner */}
+      <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#f97316]/10 blur-[80px] rounded-full group-hover:bg-[#f97316]/20 transition-all duration-700" />
+
+      {/* Task number badge — top left corner */}
+      <div className="absolute top-5 left-5 w-10 h-10 bg-[#f97316] rounded-xl flex items-center justify-center font-black text-white text-sm shadow-lg shadow-[#f97316]/30 z-10">
+        {project.id}
       </div>
 
-      <div className="flex justify-between items-start mb-8 relative z-10">
-        <div className="p-4 bg-gradient-to-br from-[#00838d] to-[#004d54] rounded-2xl shadow-xl shadow-[#00838d]/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
-          <Icon className="w-7 h-7 text-white" />
-        </div>
-        <div className="flex items-center gap-1.5 px-4 py-1.5 bg-[#00838d]/10 border border-[#00838d]/20 rounded-full">
-          <div className="w-1.5 h-1.5 bg-[#00838d] rounded-full animate-pulse" />
-          <span className="text-[10px] font-black text-[#00f2fe] uppercase tracking-[0.2em]">
-            {project.status}
-          </span>
-        </div>
+      {/* Status badge — top right */}
+      <div className="absolute top-5 right-5 flex items-center gap-1.5 px-3 py-1.5 bg-[#f97316]/10 border border-[#f97316]/20 rounded-full z-10">
+        <div className="w-1.5 h-1.5 bg-[#f97316] rounded-full animate-pulse" />
+        <span className="text-[9px] font-black text-[#fdba74] uppercase tracking-[0.2em]">
+          {project.status}
+        </span>
       </div>
 
-      <div className="relative z-10 flex-grow">
-        <h3 className="text-2xl font-black mb-4 text-white group-hover:text-[#00f2fe] transition-colors tracking-tight leading-tight">
+      <div className="p-7 pt-20 flex flex-col flex-grow relative z-10">
+
+        {/* Icon */}
+        <div className="w-12 h-12 bg-[#f97316]/10 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-[#f97316]/20 transition-all">
+          <Icon className="w-6 h-6 text-[#f97316]" />
+        </div>
+
+        {/* Title */}
+        <h3 className="text-xl font-black mb-3 text-white group-hover:text-[#fdba74] transition-colors tracking-tight leading-tight">
           {project.name}
         </h3>
-        <p className="text-gray-400 mb-8 leading-relaxed font-medium line-clamp-3">
+
+        {/* Description */}
+        <p className="text-gray-500 mb-6 text-sm leading-relaxed line-clamp-3 flex-grow">
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2 mb-8">
+        {/* Tech Stack */}
+        <div className="flex flex-wrap gap-2 mb-6">
           {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="text-[10px] font-bold px-3 py-1 glass border border-white/5 rounded-lg text-gray-300 hover:text-white transition-colors"
-            >
+            <span key={tech}
+              className="text-[10px] font-bold px-3 py-1.5 rounded-lg text-gray-400 border border-white/5 bg-white/3 hover:text-[#fdba74] hover:border-[#f97316]/30 transition-all">
               {tech}
             </span>
           ))}
         </div>
+
+        {/* Links */}
+        <TaskSubmissionLinks project={project} taskNumber={project.id} />
       </div>
-
-      <TaskSubmissionLinks projectId={project.id} taskNumber={project.id} />
-
-      {/* Decorative background element */}
-      <div className="absolute -bottom-16 -right-16 w-32 h-32 bg-[#00838d]/10 blur-[100px] rounded-full group-hover:bg-[#00838d]/20 transition-all duration-700" />
     </motion.div>
   );
 }

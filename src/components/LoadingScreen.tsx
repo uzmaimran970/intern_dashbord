@@ -30,7 +30,7 @@ export default function LoadingScreen() {
               repeat: Infinity,
               repeatType: "reverse",
             }}
-            className="w-20 h-20 bg-[#00838d] rounded-2xl flex items-center justify-center mb-8 shadow-[0_0_50px_rgba(0,131,141,0.3)]"
+            className="w-20 h-20 bg-[#f97316] rounded-2xl flex items-center justify-center mb-8 shadow-[0_0_50px_rgba(249,115,22,0.3)]"
           >
             <LayoutDashboard className="w-10 h-10 text-white" />
           </motion.div>
@@ -44,7 +44,7 @@ export default function LoadingScreen() {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-[#00f2fe] to-transparent"
+              className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-[#f97316] to-transparent"
             />
           </div>
           

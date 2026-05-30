@@ -6,8 +6,8 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import LoadingScreen from "@/components/LoadingScreen";
 
 export const metadata: Metadata = {
-  title: "Faiza | Nexe-Agent Dashboard",
-  description: "Official Internship Projects Dashboard for Faiza at Nexe-Agent.",
+  title: "Uzma | Nexe-Agent Dashboard",
+  description: "Official Internship Projects Dashboard for Uzma at Nexe-Agent.",
 };
 
 export default function RootLayout({

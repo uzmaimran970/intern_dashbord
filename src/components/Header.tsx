@@ -2,106 +2,88 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, UserCheck, Download, Copy, CheckCircle, ExternalLink } from "lucide-react";
 import { useState } from "react";
-
 import Image from "next/image";
 
 export default function Header() {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("faizafaysalgenda@gmail.com");
+    navigator.clipboard.writeText("uzma06464@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section className="relative pt-40 pb-20 px-6 overflow-hidden mesh-gradient">
-      <div className="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row items-center gap-12">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="relative"
-        >
-          <div className="w-48 h-48 md:w-64 md:h-64 rounded-3xl overflow-hidden border border-white/10 glass-premium p-1 group">
-            <div className="w-full h-full rounded-2xl bg-gradient-to-br from-[#00838d] to-[#004d54] flex items-center justify-center shadow-inner relative overflow-hidden">
-               <Image 
-                src="/laptop girl.png" 
-                alt="Faiza" 
-                fill 
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-               />
-               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </div>
-          </div>
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="absolute -bottom-4 -right-4 bg-[#00838d] p-4 rounded-2xl shadow-2xl border border-white/20"
-          >
-            <UserCheck className="w-6 h-6 text-white" />
-          </motion.div>
+    <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden mesh-gradient">
+      
+      {/* Background circles - BARA */}
+      <div className="absolute -top-20 -left-20 w-[700px] h-[700px] bg-[#f97316]/10 rounded-full blur-[80px]" />
+<div className="absolute -bottom-20 -right-20 w-[800px] h-[800px] bg-[#ea580c]/10 rounded-full blur-[80px]" />
+      <div className="relative z-10 text-center max-w-3xl mx-auto">
+        
+        {/* Badge */}
+        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center mb-8">
+          <span className="px-4 py-1.5 glass border border-[#f97316]/20 rounded-full text-[#fdba74] text-[10px] font-black uppercase tracking-[0.3em] inline-flex items-center gap-2">
+            <span className="w-2 h-2 bg-[#f97316] rounded-full animate-pulse" />
+            Nexe-Agent Internship • May 2026
+          </span>
         </motion.div>
 
-        <div className="flex-1 text-center md:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <div className="flex justify-center md:justify-start mb-6">
-              <span className="px-4 py-1.5 glass border border-[#00838d]/20 rounded-full text-[#00f2fe] text-[10px] font-black uppercase tracking-[0.3em] inline-flex items-center gap-2">
-                <span className="w-2 h-2 bg-[#00838d] rounded-full animate-pulse" />
-                Nexe-Agent Internship • May 2026
-              </span>
+        {/* Photo */}
+        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="flex justify-center mb-8">
+          <div className="relative w-52 h-52 rounded-full overflow-hidden border-4 border-[#f97316]/30 glass-premium">
+            <Image src="/laptop girl.png" alt="Uzma" fill className="object-cover" />
+            <div className="absolute -bottom-1 -right-1 bg-[#f97316] p-2 rounded-full border-2 border-[#050505]">
+              <UserCheck className="w-4 h-4 text-white" />
             </div>
-            
-            <h1 className="text-5xl md:text-9xl font-black mb-4 text-gradient-primary tracking-tighter leading-none">
-              Faiza
-            </h1>
-            
-            <p className="text-gray-400 text-base md:text-xl mb-10 max-w-2xl leading-relaxed font-medium">
-              Student ID: <span className="text-[#00f2fe] font-mono font-bold">NXAB100197</span>
-              <br />
-              <span className="text-white">Full-Stack Web Developer Intern</span> at Nexe-Agent. 
-              Engineering high-performance digital architectures with a focus on modern user experiences and scalable backend systems.
-            </p>
+          </div>
+        </motion.div>
 
-            <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-10">
-              <button 
-                onClick={copyEmail}
-                className="flex items-center gap-3 px-4 md:px-6 py-3 glass-premium rounded-2xl text-[10px] md:text-sm text-gray-300 hover:text-white transition-all group border border-white/5"
-              >
-                <Mail className="w-4 h-4 text-[#00838d]" />
-                <span className="hidden sm:inline">faizafaysalgenda@gmail.com</span>
-                <span className="sm:hidden">Copy Email</span>
-                {copied ? <CheckCircle className="w-4 h-4 text-green-500 ml-1" /> : <Copy className="w-4 h-4 text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity ml-1" />}
-              </button>
-              <div className="flex items-center gap-3 px-4 md:px-6 py-3 glass-premium rounded-2xl text-[10px] md:text-sm text-gray-300 border border-white/5">
-                <MapPin className="w-4 h-4 text-[#00838d]" />
-                Karachi, Pak
-              </div>
-            </div>
+        {/* Name */}
+        <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+          className="text-7xl md:text-9xl font-black mb-2 text-gradient-primary tracking-tighter leading-none">
+          Uzma
+        </motion.h1>
 
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 md:gap-5">
-              <a 
-                href="/resume.pdf" 
-                className="flex items-center gap-3 px-6 md:px-10 py-4 md:py-5 bg-[#00838d] hover:bg-[#007b85] text-white rounded-[1.5rem] md:rounded-[2rem] font-bold text-xs md:text-sm transition-all transform hover:scale-105 shadow-2xl shadow-[#00838d]/20 group"
-              >
-                <Download className="w-5 h-5 group-hover:animate-bounce" />
-                Download CV
-              </a>
-              <a 
-                href="#projects" 
-                className="flex items-center gap-3 px-6 md:px-10 py-4 md:py-5 glass-premium border border-white/10 hover:border-white/20 text-white rounded-[1.5rem] md:rounded-[2rem] font-bold text-xs md:text-sm transition-all"
-              >
-                Explore Tasks
-                <ExternalLink className="w-4 h-4 opacity-50" />
-              </a>
-            </div>
-          </motion.div>
-        </div>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
+          className="text-gray-400 text-sm mb-1 font-mono">
+          Student ID: <span className="text-[#fdba74] font-bold">NXAB100242</span>
+        </motion.p>
+
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
+          className="text-white font-bold text-lg mb-8">
+          Web Developer & Agentic AI Developer
+        </motion.p>
+
+        {/* Info pills */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
+          className="flex flex-wrap justify-center gap-3 mb-10">
+          <button onClick={copyEmail}
+            className="flex items-center gap-2 px-4 py-2 glass-premium rounded-xl text-xs text-gray-300 hover:text-white border border-white/5 transition-all">
+            <Mail className="w-3.5 h-3.5 text-[#f97316]" />
+            uzma06464@gmail.com
+            {copied ? <CheckCircle className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5 text-gray-500" />}
+          </button>
+          <div className="flex items-center gap-2 px-4 py-2 glass-premium rounded-xl text-xs text-gray-300 border border-white/5">
+            <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
+            Karachi, Pakistan
+          </div>
+        </motion.div>
+
+        {/* Buttons */}
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}
+          className="flex flex-wrap justify-center gap-4">
+          <a href="/resume.jpeg"
+            className="flex items-center gap-2 px-8 py-4 bg-[#f97316] hover:bg-[#ea580c] text-white rounded-2xl font-bold text-sm transition-all hover:scale-105 shadow-2xl shadow-[#f97316]/20">
+            <Download className="w-4 h-4" />
+            Download CV
+          </a>
+          <a href="#projects"
+            className="flex items-center gap-2 px-8 py-4 glass-premium border border-white/10 hover:border-white/20 text-white rounded-2xl font-bold text-sm transition-all">
+            Explore Tasks
+            <ExternalLink className="w-4 h-4 opacity-50" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );

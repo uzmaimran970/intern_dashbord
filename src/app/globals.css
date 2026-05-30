@@ -5,8 +5,8 @@
 :root {
   --background: #050505;
   --foreground: #ffffff;
-  --primary: #00838d; /* Nexe-Agent Teal */
-  --primary-glow: rgba(0, 131, 141, 0.3);
+  --primary: #f97316; /* Orange */
+  --primary-glow: rgba(249, 115, 22, 0.3);
 }
 
 body {
@@ -43,13 +43,13 @@ body {
 
   .glass-card:hover {
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(0, 131, 141, 0.4);
+    border: 1px solid rgba(249, 115, 22, 0.4);
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
   }
 
   .text-gradient-primary {
-    background: linear-gradient(to bottom right, #00f2fe, #00838d, #007b85);
+    background: linear-gradient(to bottom right, #fdba74, #f97316, #ea580c);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -72,10 +72,10 @@ body {
 
   .mesh-gradient {
     background-image: 
-      radial-gradient(at 0% 0%, rgba(0, 131, 141, 0.15) 0, transparent 50%), 
-      radial-gradient(at 100% 0%, rgba(0, 162, 174, 0.1) 0, transparent 50%), 
-      radial-gradient(at 100% 100%, rgba(0, 131, 141, 0.05) 0, transparent 50%), 
-      radial-gradient(at 0% 100%, rgba(0, 162, 174, 0.1) 0, transparent 50%);
+      radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.15) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, rgba(251, 146, 60, 0.1) 0, transparent 50%), 
+      radial-gradient(at 100% 100%, rgba(249, 115, 22, 0.05) 0, transparent 50%), 
+      radial-gradient(at 0% 100%, rgba(234, 88, 12, 0.1) 0, transparent 50%);
   }
 }
 
@@ -98,5 +98,5 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00838d;
+  background: #f97316;
 }

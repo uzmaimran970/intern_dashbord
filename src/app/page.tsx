@@ -27,9 +27,9 @@ export default function Home() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <span className="text-[#00838d] font-black text-[10px] uppercase tracking-[0.4em] mb-4 block">Internship Tasks</span>
+          <span className="text-[#f97316] font-black text-[10px] uppercase tracking-[0.4em] mb-4 block">Internship Tasks</span>
           <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">Project Deliverables</h2>
-          <div className="w-20 h-1.5 bg-[#00838d] rounded-full mx-auto" />
+        <div className="w-20 h-1.5 bg-[#f97316] rounded-full mx-auto" />
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
